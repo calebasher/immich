@@ -13561,6 +13561,15 @@
             }
           },
           {
+            "name": "timeBucketTimeField",
+            "required": false,
+            "in": "query",
+            "description": "Field to use for sorting and building time buckets",
+            "schema": {
+              "$ref": "#/components/schemas/TimeBucketTimeField"
+            }
+          },
+          {
             "name": "userId",
             "required": false,
             "in": "query",
@@ -13734,6 +13743,15 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "name": "timeBucketTimeField",
+            "required": false,
+            "in": "query",
+            "description": "Field to use for sorting and building time buckets",
+            "schema": {
+              "$ref": "#/components/schemas/TimeBucketTimeField"
             }
           },
           {
@@ -25178,6 +25196,13 @@
           "visibility"
         ],
         "type": "object"
+      },
+      "TimeBucketTimeField": {
+        "enum": [
+          "fileCreatedAt",
+          "createdAt"
+        ],
+        "type": "string"
       },
       "TimeBucketsResponseDto": {
         "properties": {

@@ -86,8 +86,11 @@ interface AssetBuilderOptions {
   bbox?: BoundingBox;
 }
 
+import { TimeBucketTimeField } from 'src/dtos/time-bucket.dto';
+
 export interface TimeBucketOptions extends AssetBuilderOptions {
   order?: AssetOrder;
+  timeBucketTimeField?: TimeBucketTimeField;
 }
 
 export interface TimeBucketItem {
@@ -698,7 +701,7 @@ export class AssetRepository {
       .with('asset', (qb) =>
         qb
           .selectFrom('asset')
-          .select(truncatedDate<Date>().as('timeBucket'))
+          .select(truncatedDate<Date>(options.timeBucketTimeField).as('timeBucket'))
           .$if(!!options.isTrashed, (qb) => qb.where('asset.status', '!=', AssetStatus.Deleted))
           .where('asset.deletedAt', options.isTrashed ? 'is not' : 'is', null)
           .$if(!!options.bbox, (qb) => {
@@ -802,7 +805,7 @@ export class AssetRepository {
 
             return withBoundingBox(withBoundingCircle, bbox);
           })
-          .where(truncatedDate(), '=', timeBucket.replace(/^[+-]/, ''))
+          .where(truncatedDate(options.timeBucketTimeField), '=', timeBucket.replace(/^[+-]/, ''))
           .$if(!!options.albumId, (qb) =>
             qb.where((eb) =>
               eb.exists(
@@ -848,8 +851,14 @@ export class AssetRepository {
           )
           .$if(!!options.isTrashed, (qb) => qb.where('asset.status', '!=', AssetStatus.Deleted))
           .$if(!!options.tagId, (qb) => withTagId(qb, options.tagId!))
-          .orderBy(sql`(asset."localDateTime" AT TIME ZONE 'UTC')::date`, order)
-          .orderBy('asset.fileCreatedAt', order),
+          .$if(options.timeBucketTimeField === TimeBucketTimeField.CreatedAt, (qb) =>
+            qb.orderBy(sql`(asset."createdAt" AT TIME ZONE 'UTC')::date`, order)
+              .orderBy('asset.createdAt', order),
+          )
+          .$if(options.timeBucketTimeField !== TimeBucketTimeField.CreatedAt, (qb) =>
+            qb.orderBy(sql`(asset."localDateTime" AT TIME ZONE 'UTC')::date`, order)
+              .orderBy('asset.fileCreatedAt', order),
+          ),
       )
       .with('agg', (qb) =>
         qb

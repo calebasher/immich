@@ -5,6 +5,11 @@ import { AssetOrder, AssetVisibility } from 'src/enum';
 import { ValidateBBox } from 'src/utils/bbox';
 import { ValidateBoolean, ValidateEnum, ValidateUUID } from 'src/validation';
 
+export enum TimeBucketTimeField {
+  FileCreatedAt = 'fileCreatedAt',
+  CreatedAt = 'createdAt',
+}
+
 export class TimeBucketDto {
   @ValidateUUID({ optional: true, description: 'Filter assets by specific user ID' })
   userId?: string;
@@ -63,6 +68,14 @@ export class TimeBucketDto {
 
   @ValidateBBox({ optional: true })
   bbox?: BBoxDto;
+
+  @ValidateEnum({
+    enum: TimeBucketTimeField,
+    name: 'TimeBucketTimeField',
+    optional: true,
+    description: 'Field to use for sorting and building time buckets',
+  })
+  timeBucketTimeField?: TimeBucketTimeField;
 }
 
 export class TimeBucketAssetDto extends TimeBucketDto {

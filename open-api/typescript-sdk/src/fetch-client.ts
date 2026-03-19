@@ -6416,7 +6416,7 @@ export function tagAssets({ id, bulkIdsDto }: {
 /**
  * Get time bucket
  */
-export function getTimeBucket({ albumId, bbox, isFavorite, isTrashed, key, order, personId, slug, tagId, timeBucket, userId, visibility, withCoordinates, withPartners, withStacked }: {
+export function getTimeBucket({ albumId, bbox, isFavorite, isTrashed, key, order, personId, slug, tagId, timeBucket, timeBucketTimeField, userId, visibility, withCoordinates, withPartners, withStacked }: {
     albumId?: string;
     bbox?: string;
     isFavorite?: boolean;
@@ -6427,6 +6427,7 @@ export function getTimeBucket({ albumId, bbox, isFavorite, isTrashed, key, order
     slug?: string;
     tagId?: string;
     timeBucket: string;
+    timeBucketTimeField?: TimeBucketTimeField;
     userId?: string;
     visibility?: AssetVisibility;
     withCoordinates?: boolean;
@@ -6447,6 +6448,7 @@ export function getTimeBucket({ albumId, bbox, isFavorite, isTrashed, key, order
         slug,
         tagId,
         timeBucket,
+        timeBucketTimeField,
         userId,
         visibility,
         withCoordinates,
@@ -6459,7 +6461,7 @@ export function getTimeBucket({ albumId, bbox, isFavorite, isTrashed, key, order
 /**
  * Get time buckets
  */
-export function getTimeBuckets({ albumId, bbox, isFavorite, isTrashed, key, order, personId, slug, tagId, userId, visibility, withCoordinates, withPartners, withStacked }: {
+export function getTimeBuckets({ albumId, bbox, isFavorite, isTrashed, key, order, personId, slug, tagId, timeBucketTimeField, userId, visibility, withCoordinates, withPartners, withStacked }: {
     albumId?: string;
     bbox?: string;
     isFavorite?: boolean;
@@ -6469,6 +6471,7 @@ export function getTimeBuckets({ albumId, bbox, isFavorite, isTrashed, key, orde
     personId?: string;
     slug?: string;
     tagId?: string;
+    timeBucketTimeField?: TimeBucketTimeField;
     userId?: string;
     visibility?: AssetVisibility;
     withCoordinates?: boolean;
@@ -6488,6 +6491,7 @@ export function getTimeBuckets({ albumId, bbox, isFavorite, isTrashed, key, orde
         personId,
         slug,
         tagId,
+        timeBucketTimeField,
         userId,
         visibility,
         withCoordinates,
@@ -7371,6 +7375,10 @@ export enum LogLevel {
 export enum OAuthTokenEndpointAuthMethod {
     ClientSecretPost = "client_secret_post",
     ClientSecretBasic = "client_secret_basic"
+}
+export enum TimeBucketTimeField {
+    FileCreatedAt = "fileCreatedAt",
+    CreatedAt = "createdAt"
 }
 export enum UserMetadataKey {
     Preferences = "preferences",

@@ -12,6 +12,8 @@
     loopVideo,
     playVideoThumbnailOnHover,
     showDeleteModal,
+    timelineSortBy,
+    TimelineSortBy,
   } from '$lib/stores/preferences.store';
   import { createDateFormatter, findLocale } from '$lib/utils';
   import { Field, Switch, Text } from '@immich/ui';
@@ -84,6 +86,10 @@
 
       <Field label={$t('display_original_photos')} description={$t('display_original_photos_setting_description')}>
         <Switch bind:checked={$alwaysLoadOriginalFile} />
+      </Field>
+
+      <Field label="Sort timeline by Upload Date" description="Display photos based on when they were uploaded rather than when they were taken.">
+        <Switch checked={$timelineSortBy === TimelineSortBy.CreatedAt} onCheckedChange={(checked) => $timelineSortBy = checked ? TimelineSortBy.CreatedAt : TimelineSortBy.FileCreatedAt} />
       </Field>
 
       <Field label={$t('video_hover_setting')} description={$t('video_hover_setting_description')}>

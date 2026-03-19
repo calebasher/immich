@@ -222,7 +222,13 @@ export function withTags(eb: ExpressionBuilder<DB, 'asset'>) {
   ).as('tags');
 }
 
-export function truncatedDate<O>() {
+export function truncatedDate<O>(field: 'localDateTime' | 'createdAt' | 'fileCreatedAt' = 'localDateTime') {
+  if (field === 'createdAt') {
+    return sql<O>`date_trunc(${sql.lit('MONTH')}, "createdAt" AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`;
+  }
+  if (field === 'fileCreatedAt') {
+    return sql<O>`date_trunc(${sql.lit('MONTH')}, "fileCreatedAt" AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`;
+  }
   return sql<O>`date_trunc(${sql.lit('MONTH')}, "localDateTime" AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'`;
 }
 
